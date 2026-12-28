@@ -7,13 +7,15 @@
     "node": ">=16"
   },
   "exports": {
+    "types": "./dist/index.d.ts",
     "import": "./dist/index.js",
     "require": "./dist/index.cjs"
   },
   "scripts": {
     "prepublishOnly": "tsc --build --clean && tsc && npx rollup -c rollup.config.js --bundleConfigAsCjs",
     "test": "jest --coverage",
-    "build": "yarn lint && tsc --build --clean && tsc && npx rollup -c rollup.config.js --bundleConfigAsCjs",
+    "build": "yarn lint && tsc --build --clean && tsc && npx rollup -c rollup.config.js --bundleConfigAsCjs && yarn test:types",
+    "test:types": "tsc --noEmit --strict --module nodenext --skipLibCheck test/package-types.cts",
     "prepare": "yarn build",
     "lint": "eslint source/*.ts",
     "release": "np"
